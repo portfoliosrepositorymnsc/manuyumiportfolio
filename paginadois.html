@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio - Manuella Yumi Takatuzi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --header: #d98ed6;
+      --nome: #392FE0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #fff2f7;
+      color: #333;
+    }
+
+    /* Animação */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--header);
+      padding: 5px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-name {
+      font-size: 25px;
+      font-weight: 600;
+      color: white;
+      margin-top:20px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 5px;
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    /* Foto sobrepondo o cabeçalho */
+    .profile-picture {
+      position: relative;
+      margin: 15px auto 0;
+      text-align: center;
+    }
+
+    .profile-picture img {
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Bloco de apresentação */
+    .about {
+      max-width: 1000px;
+      margin: 5px auto;
+      padding: 2px;
+      text-align: center;
+      margin-top: -5px;
+    }
+
+    .about h2 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #8c64d0;
+      margin-bottom: 15px;
+    }
+
+    /* Skills + Missão */
+    .skills-mission {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .left-column,
+    .right-column {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .left-column img,
+    .right-column img {
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .skills-mission h3 {
+      font-size: 25px;
+      color: #8c64d0;
+      margin-bottom: 15px;
+    }
+
+    .skills-mission ul {
+      list-style-type: disc;
+      padding-left: 0;
+      margin: 0 auto;
+      text-align: left;
+      display: inline-block;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .skills-mission p {
+      font-size: 20px;
+      line-height: 1.6;
+      max-width: 90%;
+      margin: 0 auto;
+      text-align: justify;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        flex-direction: column;
+        padding: 20px;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      .profile-picture {
+        margin-top: -60px;
+      }
+      .profile-picture img {
+        width: 130px;
+        height: 130px;
+      }
+      .container {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .skills-mission ul,
+      .skills-mission p {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho sem animação -->
+  <header>
+    <div class="header-name">
+      Manuella Yumi Takatuzi
+      <div style="font-size: 12px; text-align: center; margin-top: -15px; margin-bottom: 15px;">
+        <br>Técnica em hotelaria e Publicitária
+      </div>
+    </div>
+
+    <nav>
+      <a href="portifolio.html">Home</a>
+      <a href="paginadois.html">Portifólio</a>
+      <a href="https://www.linkedin.com/in/manuella-yumi-takatuzi-ba6a31206" target="_blank" rel="noopener noreferrer">Contato</a>
+    </nav>
+  </header>
+
+teste
+  
+
+  <script>
+    // Função para ativar os elementos quando entram na tela
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach((el) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const elementVisible = 100;
+
+        if (elementTop < windowHeight - elementVisible) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    window.addEventListener("load", revealOnScroll);
+  </script>
+</body>
+</html>
